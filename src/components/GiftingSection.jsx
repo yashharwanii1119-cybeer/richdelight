@@ -88,6 +88,14 @@ export default function GiftingSection() {
               loading="lazy"
               className="w-full h-full object-cover object-center"
             />
+            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2A1912]/75 via-[#2A1912]/25 to-transparent p-6 pt-14 text-[#FAF5F0]">
+              <p className="font-serif text-xl sm:text-2xl font-semibold leading-snug">
+                Bespoke Artisanal Gift Hampers
+              </p>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-[#F2E6DA]/90 mt-1">
+                FESTIVE • WEDDING • CORPORATE
+              </p>
+            </div>
           </div>
         </div>
       </div>
