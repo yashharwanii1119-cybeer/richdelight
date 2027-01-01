@@ -92,9 +92,11 @@ export default function CartDrawer({
                 key={`${item.id}-${item.weight}`}
                 className="flex gap-4 p-3.5 rounded-2xl bg-[#F2E6DA]/55 border border-[#7C3F24]/15"
               >
-                <div className="w-20 h-20 rounded-xl shrink-0 bg-[#F2E6DA] border border-[#7C3F24]/15 flex items-center justify-center text-[#7C3F24]">
-                  <Leaf className="w-5 h-5 stroke-[1.5]" />
-                </div>
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="w-20 h-20 rounded-xl object-cover shrink-0 bg-[#F2E6DA] border border-[#7C3F24]/15"
+                />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2">
                     <div>

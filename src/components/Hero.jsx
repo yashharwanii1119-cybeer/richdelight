@@ -10,7 +10,6 @@ import {
 import { PRODUCTS, formatINR } from '../data/products';
 import { BUSINESS_INFO } from '../config/businessInfo';
 import { useCart } from '../context/CartContext';
-import ArtisanalPlaceholder from './ArtisanalPlaceholder';
 
 function HeroProductCard({ product, onAddToast }) {
   const [selectedIdx, setSelectedIdx] = useState(0);
@@ -40,11 +39,11 @@ function HeroProductCard({ product, onAddToast }) {
       <div>
         {/* Compact Visual */}
         <div className="relative aspect-[4/3] overflow-hidden bg-[#F2E6DA]">
-          <ArtisanalPlaceholder
-            label={product.name}
-            sublabel={product.origin}
-            category={product.category}
-            className="border-0 p-3 transition-transform duration-300 group-hover:scale-105"
+          <img
+            src={product.image}
+            alt={product.name}
+            loading="eager"
+            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
           />
           {product.badge && (
             <span className="absolute top-2 left-2 bg-[#FAF5F0]/95 text-[#7C3F24] border border-[#7C3F24]/20 text-[9px] font-semibold uppercase tracking-[0.14em] px-2 py-0.5 rounded-full">

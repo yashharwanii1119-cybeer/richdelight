@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, Star, ShoppingBag, MapPin, ShieldCheck } from 'lucide-react';
 import { formatINR } from '../data/products';
-import ArtisanalPlaceholder from './ArtisanalPlaceholder';
 
 export default function QuickViewModal({
   product,
@@ -43,13 +42,12 @@ export default function QuickViewModal({
           <X className="w-4 h-4" />
         </button>
 
-        {/* Placeholder */}
+        {/* Image */}
         <div className="bg-[#F2E6DA] aspect-square md:aspect-auto">
-          <ArtisanalPlaceholder
-            label={product.name}
-            sublabel={product.category}
-            category={product.category}
-            className="border-0"
+          <img
+            src={product.image}
+            alt={product.name}
+            className="w-full h-full object-cover object-center"
           />
         </div>
 

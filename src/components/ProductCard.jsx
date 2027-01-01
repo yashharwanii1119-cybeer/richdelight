@@ -17,13 +17,13 @@ export default function ProductCard({
   return (
     <article className="group bg-[#FAF5F0] hover:bg-[#F2E6DA]/65 border border-[#7C3F24]/15 rounded-2xl overflow-hidden transition-all duration-300 flex flex-col justify-between shadow-[0_2px_12px_rgba(42,25,18,0.03)] hover:shadow-[0_10px_28px_rgba(42,25,18,0.08)]">
       <div>
-        {/* Image / Placeholder Container */}
+        {/* Image Container */}
         <div className="relative aspect-[4/3] overflow-hidden bg-[#F2E6DA]">
-          <ArtisanalPlaceholder
-            label={product.name}
-            sublabel={product.category}
-            category={product.category}
-            className="border-0 transition-transform duration-500 group-hover:scale-105"
+          <img
+            src={product.image}
+            alt={product.name}
+            loading="lazy"
+            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
           />
 
           {/* Badge */}

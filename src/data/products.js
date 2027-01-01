@@ -18,6 +18,7 @@ export const PRODUCTS = [
     badge: 'Bestseller',
     description:
       'Our flagship handcrafted cedar-finish keepsake box curated with Mamra almonds, Iranian pistachios, Medjool dates, Afghani figs, and saffron-dusted cashews.',
+    image: `${import.meta.env.BASE_URL}images/grand-heritage-box.jpg`,
     variants: [
       { weight: '500g', price: 2450 },
       { weight: '1kg', price: 4600 },
@@ -35,6 +36,7 @@ export const PRODUCTS = [
     badge: 'Limited Harvest',
     description:
       'Velvety, caramel-rich Jumbo Medjool dates hand-pitted and filled with roasted Iranian pistachio slivers and pure Kashmiri Mongra saffron strands.',
+    image: `${import.meta.env.BASE_URL}images/royal-medjool-saffron.jpg`,
     variants: [
       { weight: '250g', price: 1150 },
       { weight: '500g', price: 2150 },
@@ -52,6 +54,7 @@ export const PRODUCTS = [
     badge: 'Single-Origin',
     description:
       'Sun-dried, rain-fed Kashmiri Mamra almonds prized for their natural sweetness, crisp snap, and rich essential almond oil content.',
+    image: `${import.meta.env.BASE_URL}images/kashmiri-mamra-almonds.jpg`,
     variants: [
       { weight: '250g', price: 980 },
       { weight: '500g', price: 1850 },
@@ -69,6 +72,7 @@ export const PRODUCTS = [
     badge: 'Artisan Roast',
     description:
       'Naturally opened Akbari pistachios slow-roasted in small copper batches with a delicate whisper of Himalayan pink salt and zero artificial oils.',
+    image: `${import.meta.env.BASE_URL}images/iranian-roasted-pistachios.jpg`,
     variants: [
       { weight: '250g', price: 890 },
       { weight: '500g', price: 1690 },
@@ -86,6 +90,7 @@ export const PRODUCTS = [
     badge: 'Organic',
     description:
       'Plump, honeyed mountain figs naturally sun-cured without sulfur or preservatives. Tender chew with delicate crunch from golden fig seeds.',
+    image: `${import.meta.env.BASE_URL}images/afghani-anjeer-reserve.jpg`,
     variants: [
       { weight: '250g', price: 780 },
       { weight: '500g', price: 1480 },
@@ -103,6 +108,7 @@ export const PRODUCTS = [
     badge: 'Reserve Grade',
     description:
       'Hand-harvested at dawn from Pampore’s mineral-rich karewa soil. Deep crimson threads with extraordinary crocin aroma and luminous golden infusion.',
+    image: `${import.meta.env.BASE_URL}images/kashmiri-mongra-saffron.jpg`,
     variants: [
       { weight: '2g', price: 950 },
       { weight: '5g', price: 2250 },
@@ -120,6 +126,7 @@ export const PRODUCTS = [
     badge: 'Curated',
     description:
       'A luminous festive curation pairing W180 Goan cashews glazed in saffron, toasted pecans, and sun-dried Ladakhi apricots in a linen-wrapped box.',
+    image: `${import.meta.env.BASE_URL}images/golden-amber-assortment.jpg`,
     variants: [
       { weight: '500g', price: 1950 },
       { weight: '1kg', price: 3750 },
@@ -136,6 +143,7 @@ export const PRODUCTS = [
     badge: 'Corporate Favorite',
     description:
       'Designed for discerning client & leadership gifting. Includes 4 glass-jarred single-origin nuts, Kashmiri saffron honey, and custom gold-foil monogramming.',
+    image: `${import.meta.env.BASE_URL}images/classic-corporate-hamper.jpg`,
     variants: [
       { weight: '750g', price: 2950 },
       { weight: '1.2kg', price: 4450 },
