@@ -1,5 +1,6 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { PRODUCTS } from './data/products';
+import { CartProvider, useCart } from './context/CartContext';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import ProductGrid from './components/ProductGrid';
@@ -7,18 +8,64 @@ import HeritageSection from './components/HeritageSection';
 import GiftingSection from './components/GiftingSection';
 import CartDrawer from './components/CartDrawer';
 import QuickViewModal from './components/QuickViewModal';
+import CheckoutModal from './components/CheckoutModal';
+import OrderConfirmationModal from './components/OrderConfirmationModal';
+import StickyCartBar from './components/StickyCartBar';
+import PolicyPage, { POLICY_LINKS } from './pages/PolicyPage';
 import Footer from './components/Footer';
 
-export default function App() {
+const VALID_POLICY_IDS = new Set(POLICY_LINKS.map((p) => p.id));
+
+function getPolicyFromHash() {
+  const hash = window.location.hash.replace(/^#\/?/, '');
+  return VALID_POLICY_IDS.has(hash) ? hash : null;
+}
+
+function Storefront() {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [wishlist, setWishlist] = useState([]);
-  const [cart, setCart] = useState([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [confirmedOrder, setConfirmedOrder] = useState(null);
+  const [activePolicy, setActivePolicy] = useState(getPolicyFromHash);
+  const [toastMessage, setToastMessage] = useState(null);
   const [quickViewState, setQuickViewState] = useState({
     product: null,
     variant: null,
   });
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setActivePolicy(getPolicyFromHash());
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const handleOpenPolicy = (policyId) => {
+    window.location.hash = `#/${policyId}`;
+    setActivePolicy(policyId);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleBackToStore = () => {
+    if (window.location.hash) {
+      window.history.pushState(null, '', window.location.pathname + window.location.search);
+    }
+    setActivePolicy(null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const {
+    cart,
+    addToCart,
+    updateQuantity,
+    removeItem,
+    clearCart,
+    totalCount,
+    subtotal,
+  } = useCart();
 
   const filteredProducts = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
@@ -43,59 +90,34 @@ export default function App() {
     );
   };
 
+  const showToast = (msg) => {
+    setToastMessage(msg);
+    setTimeout(() => {
+      setToastMessage((prev) => (prev === msg ? null : prev));
+    }, 2200);
+  };
+
   const handleAddToCart = (product, variant) => {
-    setCart((prev) => {
-      const existingIndex = prev.findIndex(
-        (item) => item.id === product.id && item.weight === variant.weight
-      );
-      if (existingIndex > -1) {
-        return prev.map((item, idx) =>
-          idx === existingIndex
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-      return [
-        ...prev,
-        {
-          id: product.id,
-          name: product.name,
-          image: product.image,
-          weight: variant.weight,
-          price: variant.price,
-          quantity: 1,
-        },
-      ];
-    });
+    addToCart(product, variant);
+    showToast(`Added ${variant.weight} ${product.name} to cart`);
     setIsCartOpen(true);
   };
 
-  const handleUpdateQuantity = (id, weight, newQty) => {
-    if (newQty <= 0) {
-      handleRemoveItem(id, weight);
-      return;
-    }
-    setCart((prev) =>
-      prev.map((item) =>
-        item.id === id && item.weight === weight
-          ? { ...item, quantity: newQty }
-          : item
-      )
-    );
+  const handleProceedToCheckout = () => {
+    setIsCartOpen(false);
+    setIsCheckoutOpen(true);
   };
 
-  const handleRemoveItem = (id, weight) => {
-    setCart((prev) =>
-      prev.filter((item) => !(item.id === id && item.weight === weight))
-    );
+  const handlePaymentSuccess = (orderDetails) => {
+    clearCart();
+    setIsCheckoutOpen(false);
+    setConfirmedOrder(orderDetails);
   };
-
-  const totalCartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF5F0] text-[#2A1912]">
       <Navbar
-        cartCount={totalCartCount}
+        cartCount={totalCount}
         wishlistCount={wishlist.length}
         onOpenCart={() => setIsCartOpen(true)}
         searchQuery={searchQuery}
@@ -103,34 +125,54 @@ export default function App() {
       />
 
       <main className="flex-1">
-        <Hero />
+        {activePolicy ? (
+          <PolicyPage
+            policyId={activePolicy}
+            onSelectPolicy={handleOpenPolicy}
+            onBackToStore={handleBackToStore}
+          />
+        ) : (
+          <>
+            <Hero
+              onOpenCart={() => setIsCartOpen(true)}
+              onAddToast={showToast}
+            />
 
-        <ProductGrid
-          products={filteredProducts}
-          selectedCategory={selectedCategory}
-          onSelectCategory={setSelectedCategory}
-          searchQuery={searchQuery}
-          wishlist={wishlist}
-          onToggleWishlist={handleToggleWishlist}
-          onAddToCart={handleAddToCart}
-          onQuickView={(product, variant) =>
-            setQuickViewState({ product, variant })
-          }
-        />
+            <ProductGrid
+              products={filteredProducts}
+              selectedCategory={selectedCategory}
+              onSelectCategory={setSelectedCategory}
+              searchQuery={searchQuery}
+              wishlist={wishlist}
+              onToggleWishlist={handleToggleWishlist}
+              onAddToCart={handleAddToCart}
+              onQuickView={(product, variant) =>
+                setQuickViewState({ product, variant })
+              }
+            />
 
-        <HeritageSection />
+            <HeritageSection />
 
-        <GiftingSection />
+            <GiftingSection />
+          </>
+        )}
       </main>
 
-      <Footer onSelectCategory={setSelectedCategory} />
+      <Footer
+        onSelectCategory={(cat) => {
+          handleBackToStore();
+          setSelectedCategory(cat);
+        }}
+        onOpenPolicy={handleOpenPolicy}
+      />
 
       <CartDrawer
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
         cart={cart}
-        onUpdateQuantity={handleUpdateQuantity}
-        onRemoveItem={handleRemoveItem}
+        onUpdateQuantity={updateQuantity}
+        onRemoveItem={removeItem}
+        onProceedToCheckout={handleProceedToCheckout}
       />
 
       <QuickViewModal
@@ -139,6 +181,37 @@ export default function App() {
         onClose={() => setQuickViewState({ product: null, variant: null })}
         onAddToCart={handleAddToCart}
       />
+
+      <CheckoutModal
+        isOpen={isCheckoutOpen}
+        onClose={() => setIsCheckoutOpen(false)}
+        cart={cart}
+        subtotal={subtotal}
+        onPaymentSuccess={handlePaymentSuccess}
+      />
+
+      <OrderConfirmationModal
+        order={confirmedOrder}
+        onClose={() => setConfirmedOrder(null)}
+      />
+
+      {!activePolicy && (
+        <StickyCartBar onCheckout={handleProceedToCheckout} />
+      )}
+
+      {toastMessage && (
+        <div className="fixed top-20 right-4 sm:right-6 z-50 bg-[#2A1912] text-[#FAF5F0] border border-[#D97706]/40 px-4 py-2.5 rounded-full shadow-lg text-xs font-medium tracking-wide animate-fade-in">
+          {toastMessage}
+        </div>
+      )}
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <CartProvider>
+      <Storefront />
+    </CartProvider>
   );
 }

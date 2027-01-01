@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
 import { MapPin, Phone, Mail, ArrowRight } from 'lucide-react';
+import { BUSINESS_INFO } from '../config/businessInfo';
+import { POLICY_LINKS } from '../pages/PolicyPage';
 
-export default function Footer({ onSelectCategory }) {
+export default function Footer({ onSelectCategory, onOpenPolicy }) {
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -17,7 +19,7 @@ export default function Footer({ onSelectCategory }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Bio */}
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-3 space-y-4">
             <div className="flex items-center gap-2.5">
               <span className="font-serif text-2xl font-semibold tracking-[0.14em] text-[#FAF5F0]">
                 RICH DELIGHT
@@ -82,24 +84,52 @@ export default function Footer({ onSelectCategory }) {
             </ul>
           </div>
 
+          {/* Policies & Information */}
+          <div className="lg:col-span-2 space-y-3">
+            <h3 className="text-xs uppercase tracking-[0.18em] text-[#D97706] font-semibold">
+              Policies &amp; Information
+            </h3>
+            <ul className="space-y-2 text-sm text-[#FAF5F0]/75">
+              {POLICY_LINKS.map((item) => (
+                <li key={item.id}>
+                  <a
+                    href={`#/${item.id}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenPolicy?.(item.id);
+                    }}
+                    className="hover:text-[#D97706] transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Contact & Newsletter */}
-          <div className="lg:col-span-4 space-y-5">
+          <div className="lg:col-span-3 space-y-5">
             <div className="space-y-2.5">
               <h3 className="text-xs uppercase tracking-[0.18em] text-[#D97706] font-semibold">
                 Atelier &amp; Concierge
               </h3>
               <p className="text-sm text-[#FAF5F0]/75 flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#D97706] shrink-0 mt-0.5" />
-                <span>14 Heritage Arcade, Kala Ghoda, Mumbai 400001</span>
+                <span>{BUSINESS_INFO.address}</span>
               </p>
               <p className="text-sm text-[#FAF5F0]/75 flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#D97706] shrink-0" />
-                <span>+91 98200 00000</span>
+                <span>{BUSINESS_INFO.phone}</span>
               </p>
               <p className="text-sm text-[#FAF5F0]/75 flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#D97706] shrink-0" />
-                <span>concierge@richdelight.in</span>
+                <span>{BUSINESS_INFO.email}</span>
               </p>
+              {BUSINESS_INFO.fssaiLicense && (
+                <p className="text-xs text-[#FAF5F0]/60">
+                  FSSAI: {BUSINESS_INFO.fssaiLicense}
+                </p>
+              )}
             </div>
 
             <div>

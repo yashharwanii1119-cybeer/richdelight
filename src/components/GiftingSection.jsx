@@ -1,6 +1,7 @@
 import React from 'react';
 import { Gift, Briefcase, HeartHandshake, MessageCircle } from 'lucide-react';
 import ArtisanalPlaceholder from './ArtisanalPlaceholder';
+import { BUSINESS_INFO } from '../config/businessInfo';
 
 const GIFTING_TIERS = [
   {
@@ -22,7 +23,7 @@ const GIFTING_TIERS = [
 
 export default function GiftingSection() {
   const whatsappUrl =
-    'https://wa.me/919820000000?text=' +
+    `https://wa.me/${BUSINESS_INFO.whatsapp}?text=` +
     encodeURIComponent(
       'Hello RICH DELIGHT! I would like to inquire about bespoke artisanal gifting hampers / bulk wholesale orders.'
     );

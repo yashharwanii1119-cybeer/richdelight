@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Heart, Star, Eye, ShoppingBag } from 'lucide-react';
+import { Heart, Star, Eye, ShoppingBag, MessageCircle } from 'lucide-react';
 import { formatINR } from '../data/products';
+import { BUSINESS_INFO } from '../config/businessInfo';
 import ArtisanalPlaceholder from './ArtisanalPlaceholder';
 
 export default function ProductCard({
@@ -111,14 +112,30 @@ export default function ProductCard({
           </span>
         </div>
 
-        <button
-          type="button"
-          onClick={() => onAddToCart(product, currentVariant)}
-          className="inline-flex items-center gap-2 bg-[#7C3F24] hover:bg-[#66321C] text-[#FAF5F0] text-xs font-medium uppercase tracking-[0.12em] px-4 py-2.5 rounded-full transition-colors cursor-pointer"
-        >
-          <ShoppingBag className="w-3.5 h-3.5" />
-          Add to Cart
-        </button>
+        <div className="flex items-center gap-2">
+          <a
+            href={`https://wa.me/${BUSINESS_INFO.whatsapp}?text=${encodeURIComponent(
+              `Hello RICH DELIGHT! I would like to order ${product.name} (${currentVariant.weight}) — ${formatINR(
+                currentVariant.price
+              )}.`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Order via WhatsApp"
+            aria-label={`Order ${product.name} via WhatsApp`}
+            className="w-9 h-9 rounded-full border border-[#7C3F24]/25 hover:bg-[#F2E6DA] text-[#7C3F24] inline-flex items-center justify-center transition-colors shrink-0"
+          >
+            <MessageCircle className="w-4 h-4" />
+          </a>
+          <button
+            type="button"
+            onClick={() => onAddToCart(product, currentVariant)}
+            className="inline-flex items-center gap-2 bg-[#7C3F24] hover:bg-[#66321C] text-[#FAF5F0] text-xs font-medium uppercase tracking-[0.12em] px-4 py-2.5 rounded-full transition-colors cursor-pointer"
+          >
+            <ShoppingBag className="w-3.5 h-3.5" />
+            Add to Bag
+          </button>
+        </div>
       </div>
     </article>
   );

@@ -1,6 +1,7 @@
 import React from 'react';
-import { X, Plus, Minus, Trash2, ShoppingBag, MessageCircle, Leaf } from 'lucide-react';
+import { X, Plus, Minus, Trash2, ShoppingBag, MessageCircle, Leaf, ArrowRight } from 'lucide-react';
 import { formatINR } from '../data/products';
+import { BUSINESS_INFO } from '../config/businessInfo';
 
 export default function CartDrawer({
   isOpen,
@@ -8,6 +9,7 @@ export default function CartDrawer({
   cart,
   onUpdateQuantity,
   onRemoveItem,
+  onProceedToCheckout,
 }) {
   if (!isOpen) return null;
 
@@ -30,7 +32,7 @@ export default function CartDrawer({
       `Total: ${formatINR(subtotal)}`,
       'Please confirm availability and delivery details.',
     ];
-    return `https://wa.me/919820000000?text=${encodeURIComponent(
+    return `https://wa.me/${BUSINESS_INFO.whatsapp}?text=${encodeURIComponent(
       lines.join('\n')
     )}`;
   };
@@ -164,15 +166,25 @@ export default function CartDrawer({
             <p className="text-[11px] text-[#2A1912]/60">
               Complimentary insured shipping on luxury hampers across India.
             </p>
-            <a
-              href={buildWhatsAppOrderUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2.5 bg-[#7C3F24] hover:bg-[#66321C] text-[#FAF5F0] py-3.5 px-6 rounded-full text-xs uppercase tracking-[0.15em] font-medium transition-colors shadow-sm"
-            >
-              <MessageCircle className="w-4 h-4" />
-              Order via WhatsApp
-            </a>
+            <div className="space-y-2.5">
+              <button
+                type="button"
+                onClick={onProceedToCheckout}
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#7C3F24] hover:bg-[#66321C] text-[#FAF5F0] py-3.5 px-6 rounded-full text-xs uppercase tracking-[0.15em] font-medium transition-colors shadow-sm cursor-pointer"
+              >
+                Proceed to Checkout
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              <a
+                href={buildWhatsAppOrderUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2.5 border border-[#7C3F24]/30 hover:bg-[#F2E6DA] text-[#2A1912] py-3 px-6 rounded-full text-xs uppercase tracking-[0.15em] font-medium transition-colors"
+              >
+                <MessageCircle className="w-4 h-4 text-[#7C3F24]" />
+                Order via WhatsApp
+              </a>
+            </div>
           </div>
         )}
       </aside>
