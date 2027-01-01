@@ -80,13 +80,13 @@ export default function GiftingSection() {
             </div>
           </div>
 
-          {/* Right Placeholder */}
+          {/* Right Image */}
           <div className="lg:col-span-5 relative min-h-[320px] lg:min-h-full bg-[#F2E6DA]">
-            <ArtisanalPlaceholder
-              label="Bespoke Artisanal Gift Hampers"
-              sublabel="Festive • Wedding • Corporate"
-              category="Gift Boxes"
-              className="border-0"
+            <img
+              src={`${import.meta.env.BASE_URL}images/artisanal-gifting-hamper.jpg`}
+              alt="Bespoke Artisanal Gift Hampers — Festive, Wedding & Corporate"
+              loading="lazy"
+              className="w-full h-full object-cover object-center"
             />
           </div>
         </div>

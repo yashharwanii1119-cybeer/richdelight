@@ -1,6 +1,5 @@
 import React from 'react';
 import { Sprout, Sparkles, Sun } from 'lucide-react';
-import ArtisanalPlaceholder from './ArtisanalPlaceholder';
 
 const PILLARS = [
   {
@@ -30,13 +29,21 @@ export default function HeritageSection() {
         {/* Arch-Top Image Frame */}
         <div className="lg:col-span-5 flex justify-center">
           <div className="relative w-full max-w-md">
-            <div className="rounded-t-[220px] rounded-b-2xl overflow-hidden border border-[#7C3F24]/20 shadow-lg bg-[#FAF5F0] aspect-[4/5]">
-              <ArtisanalPlaceholder
-                label="Single-Origin Orchard Harvest"
-                sublabel="Pampore • Kerman • Kandahar • Al-Ula"
-                category="Dates & Figs"
-                className="border-0"
+            <div className="relative rounded-t-[220px] rounded-b-2xl overflow-hidden border border-[#7C3F24]/20 shadow-lg bg-[#FAF5F0] aspect-[4/5]">
+              <img
+                src={`${import.meta.env.BASE_URL}images/heritage-orchard-harvest.jpg`}
+                alt="Single-Origin Orchard Harvest — sunlit almond and pistachio trees with woven harvest baskets"
+                loading="lazy"
+                className="w-full h-full object-cover object-center"
               />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#2A1912]/75 via-[#2A1912]/25 to-transparent p-6 pt-14 text-[#FAF5F0]">
+                <p className="font-serif text-xl sm:text-2xl font-semibold leading-snug">
+                  Single-Origin Orchard Harvest
+                </p>
+                <p className="text-[10px] uppercase tracking-[0.2em] text-[#F2E6DA]/90 mt-1">
+                  Pampore • Kerman • Kandahar • Al-Ula
+                </p>
+              </div>
             </div>
             <div className="absolute -bottom-5 -right-4 sm:right-6 bg-[#FAF5F0] border border-[#7C3F24]/20 px-5 py-3.5 rounded-xl shadow-md">
               <p className="font-serif text-2xl font-semibold text-[#7C3F24]">
